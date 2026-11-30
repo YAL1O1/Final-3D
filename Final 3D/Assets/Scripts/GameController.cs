@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private float _maxTimeSeconds;
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
+    [SerializeField] TMP_Text _timeRemainingUI;
 
     // Add member variables to store references to all of the UI text.
 
@@ -32,13 +34,15 @@ public class GameController : MonoBehaviour
         if (_runGame)
         {
             _timeRemaining -= Time.deltaTime;
-            
+
             // Update the game timer text.
 
             if (_timeRemaining <= 0)
             {
                 EndGame();
             }
+            else
+                _timeRemainingUI.text = ((int)_timeRemaining).ToString();
         }
     }
 
@@ -47,11 +51,12 @@ public class GameController : MonoBehaviour
     {
         _startGameUI.SetActive(false);
         _gameOverUI.SetActive(false);
-        
+        _timeRemainingUI.gameObject.SetActive(true);
+
         SetGameEnabled(true);
 
         _timeRemaining = _maxTimeSeconds;
-        
+
         // Update the game timer text.
     }
 
@@ -68,6 +73,8 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
         _gameOverUI.SetActive(true);
 
+        _timeRemainingUI.gameObject.SetActive(false);
+
         // Update the final score text in the game over UI.
     }
 
@@ -82,21 +89,21 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem ()
+    public void CollectItem()
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-        
+
 
         UpdatePointsText();
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem ()
+    public void RemoveItem()
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-        
+
         UpdatePointsText();
     }
 
