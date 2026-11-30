@@ -1,7 +1,9 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-TODO.
+One problem I encountered was the unintended double jump issue. I came up with the idea of using the contact normals to identify whether the player was grounded, thinking that this could solve the problem. However, when I tested it, I found that the player could still double jump, even without colliding with anything in the air.
+
+I realized that there was probably a problem with the boolean `_isGrounded`. I found that the `OnCollisionStay()` method, which was used to detect whether the player was grounded, could still set `_isGrounded` to `true` during the short period after the player pressed the spacebar and the linear velocity was set, but before the player had actually left the ground. My solution was to add another condition based on the player's vertical linear velocity when determining whether the player was grounded. Thus, once the player jumps, its vertical linear velocity is set to `_jump`, preventing `_isGrounded` from being set to `true` while the player is moving upward, even if the player is still in contact with the ground.
 
 ### Milestone 2
 TODO.
