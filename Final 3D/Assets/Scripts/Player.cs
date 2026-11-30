@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     private float _rotationX;
     private float _rotationY;
     private bool _isGrounded;
+    float lastMoveTime = -1f;
 
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
@@ -58,6 +59,12 @@ public class Player : MonoBehaviour
             (vertical * transform.right))
             * _torqueForce
         );
+
+        // Animators
+        if (Mathf.Abs(mouseX * _mouseSensitivity) > 0.1f || Mathf.Abs(vertical) > 0.1f || Mathf.Abs(horizontal) > 0.1f)
+            lastMoveTime = Time.time;
+        _animator.SetBool("walking", Time.time - lastMoveTime < 0.1f);
+        _animator.SetBool("flying", !_isGrounded);
     }
 
     // ------------------------------------------------------------------------
