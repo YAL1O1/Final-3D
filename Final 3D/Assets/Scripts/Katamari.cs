@@ -34,7 +34,6 @@ public class Katamari : MonoBehaviour
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
             // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.
-
             _sphereTransform.localScale += Vector3.one * _radiusGrowAmount;
             SetSpherePosition();
 
@@ -57,17 +56,21 @@ public class Katamari : MonoBehaviour
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
-        if (collision.gameObject.tag.Equals("Obstacle"))
+        if (_katamariCollection.Count > 0 && collision.gameObject.tag.Equals("Obstacle"))
         {
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
             // AFTER changing its size, call SetSpherePosition() to fix its position.
-
+            _sphereTransform.localScale -= Vector3.one * _radiusGrowAmount;
+            SetSpherePosition();
 
             // Grab a RANDOM member of our katamari collection.
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
             // Then, DROP that Collectable.
+            int randomIndex = Random.Range(0, _katamariCollection.Count);
+            _katamariCollection[randomIndex].Drop(transform);
 
             // Finally, remove the entry from the _katamariCollection.
+            _katamariCollection.RemoveAt(randomIndex);
 
             _unequipAudioSource.Play();
         }

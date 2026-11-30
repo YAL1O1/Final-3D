@@ -40,22 +40,27 @@ public class Collectable : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // You might want to add parameters to this method.
-    public void Drop()
+    public void Drop(Transform katamari)
     {
         // Reset this object's parent so it's no longer attached to the Katamari,
         //  and give it a new position ABOVE the Katamari sphere.
-
+        transform.SetParent(null);
+        transform.position = katamari.position + Vector3.up * 3;
 
         // Enable all of this object's colliders.
-
+        foreach (var collider in _colliders)
+            collider.enabled = true;
 
         // This line sets the rigidbody to kinematic so it'll start using physics again.
         // (You don't need to change this.)
         _rigidbody.isKinematic = false;
 
         // Add a force to the rigidbody to make it fly upwards.
+        Vector3 direction = Random.onUnitSphere;
+        direction.y = Mathf.Abs(direction.y);
+        _rigidbody.AddForce(direction * 5f, ForceMode.Impulse);
 
         // Tell the UI that we removed this item.
-
+        _gameController.RemoveItem();
     }
 }
