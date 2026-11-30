@@ -45,6 +45,11 @@ public class Player : MonoBehaviour
 
         transform.Translate(_moveSpeed * Time.deltaTime * new Vector3(horizontal, 0, vertical));
 
+        if (_isGrounded && Input.GetKeyDown(KeyCode.Space))
+        {
+            _playerRigidbody.linearVelocity = new(_playerRigidbody.linearVelocity.x, _jump, _playerRigidbody.linearVelocity.z);
+            _isGrounded = false;
+        }
 
         // This rotates the ball as you move.
         // You don't need to change this code.
@@ -58,4 +63,13 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     // Utilize a COLLISION method to prevent the player from double jumping.
     // The player should only be able to jump after making contact with the ground.
+    private void OnCollisionStay(Collision collision)
+    {
+        if (_playerRigidbody.linearVelocity.y > 0.05f)
+            return;
+
+        foreach (ContactPoint contact in collision.contacts)
+            if (contact.normal.y > 0.7f)
+                _isGrounded = true;
+    }
 }
