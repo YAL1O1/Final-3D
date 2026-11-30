@@ -12,35 +12,42 @@ public class Collectable : MonoBehaviour
     private GameController _gameController;
 
     // ------------------------------------------------------------------------
-    private void Start ()
+    private void Start()
     {
+        _colliders = GetComponents<Collider>();
+        _rigidbody = GetComponent<Rigidbody>();
         _gameController = FindFirstObjectByType<GameController>();
     }
 
     // ------------------------------------------------------------------------
     // You might want to add parameters to this method.
-    public void Collect ()
+    public void Collect(Transform katamari)
     {
         // Set the new parent and position of the Collectable.
         // Disable all of this object's colliders.
+        transform.SetParent(katamari);
+        transform.localPosition = Vector3.zero;
+        foreach (var collider in _colliders)
+            collider.enabled = false;
 
         // This line sets the rigidbody to kinematic so it'll stop using physics.
         // (You don't need to change this.)
         _rigidbody.isKinematic = true;
 
         // Tell the GameController that we collected this item.
+        _gameController.CollectItem(); // TEMP
     }
 
     // ------------------------------------------------------------------------
     // You might want to add parameters to this method.
-    public void Drop ()
+    public void Drop()
     {
         // Reset this object's parent so it's no longer attached to the Katamari,
         //  and give it a new position ABOVE the Katamari sphere.
-        
+
 
         // Enable all of this object's colliders.
-        
+
 
         // This line sets the rigidbody to kinematic so it'll start using physics again.
         // (You don't need to change this.)
@@ -49,6 +56,6 @@ public class Collectable : MonoBehaviour
         // Add a force to the rigidbody to make it fly upwards.
 
         // Tell the UI that we removed this item.
-        
+
     }
 }
