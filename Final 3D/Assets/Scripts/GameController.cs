@@ -9,9 +9,18 @@ public class GameController : MonoBehaviour
     [SerializeField] private float _maxTimeSeconds;
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
-    [SerializeField] TMP_Text _timeRemainingUI;
 
     // Add member variables to store references to all of the UI text.
+    [SerializeField] TMP_Text _timeRemainingUI;
+    [SerializeField] TMP_Text _commonItemUI;
+    [SerializeField] TMP_Text _uncommonItemUI;
+    [SerializeField] TMP_Text _rareItemUI;
+    [SerializeField] TMP_Text _finalScoreUI;
+    [SerializeField] TMP_Text _finalCommonUI;
+    [SerializeField] TMP_Text _finalUncommonUI;
+    [SerializeField] TMP_Text _finalRareUI;
+
+
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -76,6 +85,10 @@ public class GameController : MonoBehaviour
         _timeRemainingUI.gameObject.SetActive(false);
 
         // Update the final score text in the game over UI.
+        _finalCommonUI.text = _commonPoints + " common";
+        _finalUncommonUI.text = _uncommonPoints + " uncommon";
+        _finalRareUI.text = _rarePoints + " rare";
+        _finalScoreUI.text = "Final Score: " + (_commonPoints * 1 + _uncommonPoints * 2 + _rarePoints * 3);
     }
 
     // ------------------------------------------------------------------------
@@ -89,20 +102,43 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem()
+    public void CollectItem(Rarity itemRarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-
+        switch (itemRarity)
+        {
+            case Rarity.Common:
+                _commonPoints++;
+                break;
+            case Rarity.Uncommon:
+                _uncommonPoints++;
+                break;
+            case Rarity.Rare:
+                _rarePoints++;
+                break;
+        }
 
         UpdatePointsText();
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem()
+    public void RemoveItem(Rarity itemRarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
+        switch (itemRarity)
+        {
+            case Rarity.Common:
+                _commonPoints--;
+                break;
+            case Rarity.Uncommon:
+                _uncommonPoints--;
+                break;
+            case Rarity.Rare:
+                _rarePoints--;
+                break;
+        }
 
         UpdatePointsText();
     }
@@ -111,5 +147,8 @@ public class GameController : MonoBehaviour
     private void UpdatePointsText()
     {
         // Update your points text.
+        _commonItemUI.text = "Common: " + _commonPoints;
+        _uncommonItemUI.text = "Uncommon: " + _uncommonPoints;
+        _rareItemUI.text = "Rare: " + _rarePoints;
     }
 }

@@ -6,6 +6,7 @@ public class Collectable : MonoBehaviour
 {
     // Add a member varible to represent each collectable's rarity. Make sure
     //      it can be tuned from the Inspector.
+    [SerializeField] Rarity _rarity;
 
     private Collider[] _colliders;
     private Rigidbody _rigidbody;
@@ -35,7 +36,7 @@ public class Collectable : MonoBehaviour
         _rigidbody.isKinematic = true;
 
         // Tell the GameController that we collected this item.
-        _gameController.CollectItem(); // TEMP
+        _gameController.CollectItem(_rarity); // TEMP
     }
 
     // ------------------------------------------------------------------------
@@ -61,6 +62,13 @@ public class Collectable : MonoBehaviour
         _rigidbody.AddForce(direction * 5f, ForceMode.Impulse);
 
         // Tell the UI that we removed this item.
-        _gameController.RemoveItem();
+        _gameController.RemoveItem(_rarity);
     }
+}
+
+public enum Rarity
+{
+    Common = 1,
+    Uncommon = 2,
+    Rare = 3
 }
