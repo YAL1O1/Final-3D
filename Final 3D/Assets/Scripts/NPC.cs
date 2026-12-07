@@ -8,6 +8,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
+    [SerializeField] AudioClip _explosionSFX;
 
     private Transform _playerTransform;
     private bool _wasCaptured;
@@ -27,6 +28,7 @@ public class NPC : MonoBehaviour
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
+            _navAgent.SetDestination(GetPositionAwayFromPlayer());
         }
 
         _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
@@ -45,10 +47,10 @@ public class NPC : MonoBehaviour
         }
         return transform.position;
     }
-    
+
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
-    public void PickUp ()
+    public void PickUp()
     {
         _wasCaptured = true;
         _navAgent.enabled = false;
@@ -61,4 +63,24 @@ public class NPC : MonoBehaviour
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_wasCaptured)
+        {
+            _wasCaptured = false;
+
+            Instantiate(
+                _explosionVFX,
+                transform.position,
+                Quaternion.identity
+            );
+
+            AudioSource.PlayClipAtPoint(
+                _explosionSFX,
+                transform.position
+            );
+
+            Destroy(gameObject);
+        }
+    }
 }

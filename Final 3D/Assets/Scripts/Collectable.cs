@@ -36,7 +36,7 @@ public class Collectable : MonoBehaviour
         _rigidbody.isKinematic = true;
 
         // Tell the GameController that we collected this item.
-        _gameController.CollectItem(_rarity); // TEMP
+        _gameController.CollectItem(_rarity);
     }
 
     // ------------------------------------------------------------------------

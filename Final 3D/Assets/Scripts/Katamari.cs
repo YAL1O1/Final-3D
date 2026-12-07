@@ -45,7 +45,7 @@ public class Katamari : MonoBehaviour
 
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
-            // TEMP collectable.GetComponent<NPC>()?.PickUp();
+            collectable.GetComponent<NPC>()?.PickUp();
 
             _equipAudioSource.Play();
         }
