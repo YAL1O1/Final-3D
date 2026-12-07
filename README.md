@@ -8,7 +8,11 @@
    2. The main mechanic of collecting objects and gradually increasing the size of the Katamari provides a sense of progression. Colliding with obstacles causes the player to lose a randomly selected item, which adds a challenge to the collection process. I would suggest placing smaller objects near the starting area and larger objects in more challenging locations. Displaying the player's current score and providing clearer feedback when an object is too large to collect could also improve the gameplay experience.
 
 ### Milestone 2
-TODO.
+1. One technical problem I encountered was that the player could sometimes clip through buildings. Initially, the buildings used `MeshColliders`. I thought the problem might be related to how the player moved, so I tried reducing the movement speed, increasing the size of the player's collider, and moving the `transform.Translate()` logic from `Update()` to `FixedUpdate()` in the Player class. However, none of these solutions worked particularly well.
+
+   Eventually, I realized that I could simply replace the `MeshColliders` on the buildings with `BoxColliders`. Instead of following the complex geometry of the buildings, `BoxColliders` provide solid, simple collision volumes. This successfully prevented the player from clipping into the buildings without requiring further changes to the player's movement logic.
+2. 1. Chasing the NPCs around is pretty fun, especially when the ball gets bigger and I can finally catch them. I like the background music too lol. It would be interesting if different NPCs had different movement speeds so that some were harder to catch than others.
+   2. I like how the Katamari grows as more items are collected and shrinks when it hits obstacles. However, it is sometimes difficult to tell whether an item is small enough to collect. Adding a visual indicator for collectable items could make the game more intuitive.
 
 ## Playtesting Reports
 ### Milestone 1
